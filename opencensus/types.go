@@ -2,8 +2,6 @@ package opencensus
 
 import (
 	"context"
-	"log"
-	"strconv"
 
 	"go.opencensus.io/stats"
 	"go.opencensus.io/stats/view"
@@ -55,27 +53,12 @@ var (
 )
 
 func createMonitoringCtx(classification, checkName string, isPassing bool) (ctx context.Context) {
-	tags := []tag.Mutator{
-		tag.Insert(keyCheck, checkName),
-		tag.Insert(keyCheckPassing, strconv.FormatBool(isPassing)),
-	}
-	if classification != "" {
-		tags = append(tags, tag.Insert(keyClassification, classification))
-	}
-	ctx, err := tag.New(context.Background(), tags...)
-	if err != nil {
-		// When this happens it's a programming error caused by the line above
-		log.Println("[Error] context creation failed for check ", checkName)
-	}
-
-	return
+	_ = "STUB: not implemented"
+	return *new(context.Context)
 }
+
+// When this happens it's a programming error caused by the line above
 
 type status bool
 
-func (s status) asInt64() int64 {
-	if s {
-		return 1
-	}
-	return 0
-}
+func (s status) asInt64() int64 { _ = "STUB: not implemented"; return 0 }

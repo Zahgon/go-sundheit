@@ -24,22 +24,16 @@ type CheckListeners []CheckListener
 // OnCheckRegistered is called when the check with the specified name has registered.
 // Result argument is for reporting the first run state of the check
 func (c CheckListeners) OnCheckRegistered(name string, result Result) {
-	for _, listener := range c {
-		listener.OnCheckRegistered(name, result)
-	}
+	_ = "STUB: not implemented"
+	return
 }
 
 // OnCheckStarted is called when a check with the specified name has started
-func (c CheckListeners) OnCheckStarted(name string) {
-	for _, listener := range c {
-		listener.OnCheckStarted(name)
-	}
-}
+func (c CheckListeners) OnCheckStarted(name string) { _ = "STUB: not implemented"; return }
 
 // OnCheckCompleted is called when the check with the specified name has completed it's execution.
 // The results are passed as an argument
 func (c CheckListeners) OnCheckCompleted(name string, result Result) {
-	for _, listener := range c {
-		listener.OnCheckCompleted(name, result)
-	}
+	_ = "STUB: not implemented"
+	return
 }

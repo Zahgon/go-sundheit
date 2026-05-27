@@ -4,8 +4,6 @@ import (
 	"context"
 	"sync"
 	"time"
-
-	"github.com/pkg/errors"
 )
 
 // Health is the API for registering / deregistering health checks, and for fetching the health checks results.
@@ -30,18 +28,7 @@ type Health interface {
 }
 
 // New returns a new Health instance.
-func New(opts ...HealthOption) Health {
-	h := &health{
-		ctx:        context.TODO(),
-		results:    make(map[string]Result, maxExpectedChecks),
-		checkTasks: make(map[string]checkTask, maxExpectedChecks),
-	}
-	for _, opt := range append(opts, WithDefaults()) {
-		opt.apply(h)
-	}
-
-	return h
-}
+func New(opts ...HealthOption) Health { _ = "STUB: not implemented"; return *new(Health) }
 
 type health struct {
 	ctx            context.Context
@@ -58,185 +45,60 @@ type health struct {
 }
 
 func (h *health) RegisterCheck(check Check, opts ...CheckOption) error {
-	if check == nil {
-		return errors.New("check must not be nil")
-	}
-	if check.Name() == "" {
-		return errors.New("check name must not be empty")
-	}
-
-	cfg := h.initCheckConfig(opts)
-
-	if cfg.executionPeriod <= 0 {
-		return errors.New("execution period must be greater than 0")
-	}
-
-	// checks are initially failing by default, but we allow overrides...
-	var initialErr error
-	if !cfg.initiallyPassing {
-		initialErr = ErrNotRunYet
-	}
-
-	result := h.updateResult(check.Name(), ErrNotRunYet.Error(), 0, initialErr, time.Now())
-	h.checksListener.OnCheckRegistered(check.Name(), result)
-	h.scheduleCheck(h.createCheckTask(check, cfg.executionTimeout), cfg.initialDelay, cfg.executionPeriod)
+	_ = "STUB: not implemented"
 	return nil
 }
 
+// checks are initially failing by default, but we allow overrides...
+
 func (h *health) initCheckConfig(opts []CheckOption) checkConfig {
-	cfg := checkConfig{
-		executionPeriod:  h.defaultExecutionPeriod,
-		initialDelay:     h.defaultInitialDelay,
-		initiallyPassing: h.defaultInitiallyPassing,
-	}
-
-	for _, opt := range opts {
-		opt.applyCheck(&cfg)
-	}
-
-	return cfg
+	_ = "STUB: not implemented"
+	return *new(checkConfig)
 }
 
 func (h *health) createCheckTask(check Check, timeout time.Duration) *checkTask {
-	h.lock.Lock()
-	defer h.lock.Unlock()
-
-	task := checkTask{
-		stopChan: make(chan bool, 1),
-		check:    check,
-		timeout:  timeout,
-	}
-	h.checkTasks[check.Name()] = task
-
-	return &task
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (h *health) stopCheckTask(name string) {
-	h.lock.Lock()
-	defer h.lock.Unlock()
-
-	task := h.checkTasks[name]
-
-	task.stop()
-
-	delete(h.results, name)
-	delete(h.checkTasks, name)
-}
+func (h *health) stopCheckTask(name string) { _ = "STUB: not implemented"; return }
 
 func (h *health) scheduleCheck(task *checkTask, initialDelay, executionPeriod time.Duration) {
-	go func() {
-		// initial execution
-		if !h.runCheckOrStop(task, time.After(initialDelay)) {
-			return
-		}
-		h.reportResults()
-		// scheduled recurring execution
-		task.ticker = time.NewTicker(executionPeriod)
-		for {
-			if !h.runCheckOrStop(task, task.ticker.C) {
-				return
-			}
-			h.reportResults()
-		}
-	}()
-}
+	_ = "STUB: not implemented"
 
-func (h *health) reportResults() {
-	h.lock.RLock()
-	resultsCopy := copyResultsMap(h.results)
-	h.lock.RUnlock()
-	h.healthListener.OnResultsUpdated(resultsCopy)
-}
-
-func (h *health) runCheckOrStop(task *checkTask, timerChan <-chan time.Time) bool {
-	select {
-	case <-task.stopChan:
-		h.stopCheckTask(task.check.Name())
-		return false
-	case t := <-timerChan:
-		h.checkAndUpdateResult(task, t)
-		return true
-	}
-}
-
-func (h *health) checkAndUpdateResult(task *checkTask, checkTime time.Time) {
-	h.checksListener.OnCheckStarted(task.check.Name())
-	details, duration, err := task.execute(h.ctx)
-	result := h.updateResult(task.check.Name(), details, duration, err, checkTime)
-	h.checksListener.OnCheckCompleted(task.check.Name(), result)
-}
-
-func (h *health) Deregister(name string) {
-	h.lock.RLock()
-	defer h.lock.RUnlock()
-
-	task, ok := h.checkTasks[name]
-	if ok {
-		// actual cleanup happens in the task go routine
-		task.stopChan <- true
-	}
-}
-
-func (h *health) DeregisterAll() {
-	h.lock.RLock()
-	defer h.lock.RUnlock()
-
-	for _, task := range h.checkTasks {
-		task.stopChan <- true
-	}
-}
-
-func (h *health) Results() (results map[string]Result, healthy bool) {
-	h.lock.RLock()
-	defer h.lock.RUnlock()
-
-	results = make(map[string]Result, len(h.results))
-
-	healthy = true
-	for k, v := range h.results {
-		results[k] = v
-		healthy = healthy && v.IsHealthy()
-	}
-
+	// initial execution
 	return
 }
 
-func (h *health) IsHealthy() (healthy bool) {
-	h.lock.RLock()
-	defer h.lock.RUnlock()
+// scheduled recurring execution
 
-	return allHealthy(h.results)
+func (h *health) reportResults() { _ = "STUB: not implemented"; return }
+
+func (h *health) runCheckOrStop(task *checkTask, timerChan <-chan time.Time) bool {
+	_ = "STUB: not implemented"
+	return false
 }
+
+func (h *health) checkAndUpdateResult(task *checkTask, checkTime time.Time) {
+	_ = "STUB: not implemented"
+	return
+}
+
+func (h *health) Deregister(name string) { _ = "STUB: not implemented"; return }
+
+// actual cleanup happens in the task go routine
+
+func (h *health) DeregisterAll() { _ = "STUB: not implemented"; return }
+
+func (h *health) Results() (results map[string]Result, healthy bool) {
+	_ = "STUB: not implemented"
+	return nil, false
+}
+
+func (h *health) IsHealthy() (healthy bool) { _ = "STUB: not implemented"; return false }
 
 func (h *health) updateResult(
 	name string, details interface{}, checkDuration time.Duration, err error, t time.Time) (result Result) {
-
-	h.lock.Lock()
-	defer h.lock.Unlock()
-
-	prevResult, ok := h.results[name]
-	result = Result{
-		Details:            details,
-		Error:              newMarshalableError(err),
-		Timestamp:          t,
-		Duration:           checkDuration,
-		TimeOfFirstFailure: nil,
-	}
-
-	if !result.IsHealthy() {
-		if ok {
-			result.ContiguousFailures = prevResult.ContiguousFailures + 1
-			if prevResult.IsHealthy() {
-				result.TimeOfFirstFailure = &t
-			} else {
-				result.TimeOfFirstFailure = prevResult.TimeOfFirstFailure
-			}
-		} else {
-			result.ContiguousFailures = 1
-			result.TimeOfFirstFailure = &t
-		}
-	}
-
-	h.results[name] = result
-	return result
+	_ = "STUB: not implemented"
+	return *new(Result)
 }

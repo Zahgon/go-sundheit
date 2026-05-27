@@ -18,15 +18,10 @@ var _ gosundheit.Check = (*CustomCheck)(nil)
 
 // Name is the name of the check.
 // Check names must be metric compatible.
-func (check *CustomCheck) Name() string {
-	return check.CheckName
-}
+func (check *CustomCheck) Name() string { _ = "STUB: not implemented"; return "" }
 
 // Execute runs the given Checkfunc, and return it's output.
 func (check *CustomCheck) Execute(ctx context.Context) (details interface{}, err error) {
-	if check.CheckFunc == nil {
-		return "Unimplemented check", nil
-	}
-
-	return check.CheckFunc(ctx)
+	_ = "STUB: not implemented"
+	return nil, nil
 }

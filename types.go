@@ -2,7 +2,6 @@ package gosundheit
 
 import (
 	"errors"
-	"fmt"
 	"time"
 )
 
@@ -31,36 +30,15 @@ type Result struct {
 }
 
 // IsHealthy returns true iff the check result snapshot was a success
-func (r Result) IsHealthy() bool {
-	return r.Error == nil
-}
+func (r Result) IsHealthy() bool { _ = "STUB: not implemented"; return false }
 
-func (r Result) String() string {
-	return fmt.Sprintf("Result{details: %s, err: %s, time: %s, contiguousFailures: %d, timeOfFirstFailure:%s}",
-		r.Details, r.Error, r.Timestamp, r.ContiguousFailures, r.TimeOfFirstFailure)
-}
+func (r Result) String() string { _ = "STUB: not implemented"; return "" }
 
 type marshalableError struct {
 	Message string `json:"message,omitempty"`
 	Cause   error  `json:"cause,omitempty"`
 }
 
-func newMarshalableError(err error) error {
-	if err == nil {
-		return nil
-	}
+func newMarshalableError(err error) error { _ = "STUB: not implemented"; return nil }
 
-	mr := marshalableError{
-		Message: err.Error(),
-	}
-	cause := errors.Unwrap(err)
-	if !errors.Is(cause, err) {
-		mr.Cause = newMarshalableError(cause)
-	}
-
-	return mr
-}
-
-func (e marshalableError) Error() string {
-	return e.Message
-}
+func (e marshalableError) Error() string { _ = "STUB: not implemented"; return "" }

@@ -7,7 +7,6 @@ type HealthListener interface {
 type HealthListeners []HealthListener
 
 func (h HealthListeners) OnResultsUpdated(results map[string]Result) {
-	for _, listener := range h {
-		listener.OnResultsUpdated(results)
-	}
+	_ = "STUB: not implemented"
+	return
 }

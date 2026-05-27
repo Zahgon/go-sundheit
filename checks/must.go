@@ -7,9 +7,6 @@ import gosundheit "github.com/AppsFlyer/go-sundheit"
 //
 //	c := checks.Must(checks.NewHTTPCheck(/*...*/))
 func Must(check gosundheit.Check, err error) gosundheit.Check {
-	if err != nil {
-		panic(err)
-	}
-
-	return check
+	_ = "STUB: not implemented"
+	return *new(gosundheit.Check)
 }

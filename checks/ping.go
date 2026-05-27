@@ -2,9 +2,6 @@ package checks
 
 import (
 	"context"
-	"net"
-
-	"github.com/pkg/errors"
 
 	gosundheit "github.com/AppsFlyer/go-sundheit"
 )
@@ -20,32 +17,19 @@ type PingContextFunc func(ctx context.Context) error
 
 // PingContext calls f(ctx).
 func (f PingContextFunc) PingContext(ctx context.Context) error {
-	return f(ctx)
+	_ = "STUB: not implemented"
+
+	// NewPingCheck returns a Check that pings using the specified Pinger and fails on context cancellation or ping failure
+	return nil
 }
 
-// NewPingCheck returns a Check that pings using the specified Pinger and fails on context cancellation or ping failure
 func NewPingCheck(name string, pinger Pinger) (gosundheit.Check, error) {
-	if pinger == nil {
-		return nil, errors.New("Pinger must not be nil")
-	}
-
-	return &CustomCheck{
-		CheckName: name,
-		CheckFunc: func(ctx context.Context) (details interface{}, err error) {
-			return nil, pinger.PingContext(ctx)
-		},
-	}, nil
+	_ = "STUB: not implemented"
+	return *new(gosundheit.Check), nil
 }
 
 // NewDialPinger returns a Pinger that pings the specified address
 func NewDialPinger(network, address string) PingContextFunc {
-	var d net.Dialer
-	return func(ctx context.Context) error {
-		conn, err := d.DialContext(ctx, network, address)
-		if err == nil {
-			_ = conn.Close()
-		}
-
-		return err
-	}
+	_ = "STUB: not implemented"
+	return *new(PingContextFunc)
 }
